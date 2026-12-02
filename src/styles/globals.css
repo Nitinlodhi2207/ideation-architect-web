@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+
+/*
+ * Ideation Architect design tokens: "Warm premium" (docs/DESIGN_SYSTEM.md).
+ * The default Tailwind palette is removed on purpose: only the colours below
+ * exist, so off-brand colours cannot creep in. Contrast ratios are verified by
+ * tests/unit/design-tokens.test.ts.
+ */
+@theme {
+  /* ---------- Colour ---------- */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Warm neutrals: surfaces */
+  --color-canvas: #f5f1ea; /* page background, warm off-white */
+  --color-paper: #fdfbf7; /* raised surfaces, form fields */
+  --color-sand: #ebe3d6; /* alternate section background, beige */
+  --color-stone: #d9cdbb; /* strong dividers on sand, image placeholders */
+  --color-line: #ddd3c4; /* hairlines on canvas (decorative) */
+
+  /* Text */
+  --color-ink: #1e1a16; /* primary text, primary buttons */
+  --color-ink-soft: #3a332c; /* hover state for ink */
+  --color-muted: #5e554b; /* secondary text (AA on canvas, sand and paper) */
+  --color-subtle: #8a7f72; /* input borders and icons only (≥3:1); never body text */
+  --color-placeholder: #6f6457; /* input placeholder text (AA on paper) */
+
+  /* Dark earth: footer and rare emphasis sections */
+  --color-umber: #2a231d;
+  --color-umber-line: #4a4037;
+  --color-on-umber: #ede5d8;
+  --color-on-umber-muted: #b9ad9d;
+
+  /* Accent: terracotta, used sparingly (key CTA, numbers, small highlights) */
+  --color-accent: #9a4a2b;
+  --color-accent-hover: #823c22;
+  --color-accent-soft: #f1e2d8;
+  --color-accent-on-dark: #d98b62; /* terracotta that stays legible on umber (5.8:1) */
+
+  /* Feedback */
+  --color-error: #a3362a;
+  --color-error-soft: #f6e3de;
+  --color-success: #3f6b4a;
+  --color-success-soft: #e3ece2;
+
+  /* ---------- Type ---------- */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-base--line-height: 1.7;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.65;
+
+  /* ---------- Layout ---------- */
+  --container-site: 84rem; /* 1344px content width */
+  --container-narrow: 46rem; /* forms, long text */
+  --container-measure: 68ch; /* comfortable reading line */
+
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --spacing-section-sm: clamp(3rem, 2.25rem + 3.5vw, 5.5rem);
+  --spacing-header: 4.5rem;
+
+  /* ---------- Shape & motion ---------- */
+  --radius-xs: 2px;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Composite type styles ----------
+ * Typeface: Archivo (one variable family, width + weight axes), chosen
+ * 2026-11-26 for an architectural, drawing-sheet character (docs/DESIGN_SYSTEM.md §3).
+ * Wide uppercase is reserved for the hero; headings use wide bold mixed case
+ * so long titles stay readable; body text uses the normal width.
+ */
+@utility type-hero {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  font-size: clamp(2.5rem, 0.9rem + 5.9vw, 6.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+@utility type-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  font-size: clamp(2.25rem, 1.35rem + 3.4vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 750;
+  font-stretch: 115%;
+}
+@utility type-statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.05rem + 1.8vw, 2.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 750;
+  font-stretch: 112%;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  font-size: clamp(1.75rem, 1.35rem + 1.55vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  font-weight: 650;
+  font-stretch: 106%;
+}
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-weight: 650;
+}
+@utility type-lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  text-wrap: pretty;
+}
+@utility type-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/*
+ * Surface colour roles. Components use --muted-fg, --accent-fg and --rule
+ * instead of fixed colours, so labels, highlights and dividers stay legible
+ * on light, dark (umber) and terracotta sections without per-section props.
+ */
+@utility surface-umber {
+  --focus-ring: var(--color-on-umber);
+  --muted-fg: var(--color-on-umber-muted);
+  --accent-fg: var(--color-accent-on-dark);
+  --rule: rgb(237 229 216 / 0.2);
+}
+@utility surface-accent {
+  --focus-ring: var(--color-white);
+  --muted-fg: var(--color-on-umber);
+  --accent-fg: var(--color-white);
+  --rule: rgb(255 255 255 / 0.3);
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-accent);
+    --muted-fg: var(--color-muted);
+    --accent-fg: var(--color-accent);
+    --rule: rgb(30 26 22 / 0.15);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  /* One consistent, clearly visible keyboard focus style (WCAG 2.4.7 / 2.4.11). */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Modal menu: lock page scroll behind it. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  dialog::backdrop {
+    background-color: rgb(30 26 22 / 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# sanity
+/.sanity/
+/dist/
+
+# testing
+/coverage/
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# env files (keep the example)
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
