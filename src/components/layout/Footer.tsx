@@ -56,14 +56,14 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
 
   return (
     <footer className="surface-umber bg-umber text-on-umber">
-      <Container className="pt-8 pb-6 lg:pt-10">
+      <Container className="pt-7 pb-5 lg:pt-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Brand, plus quick contact buttons on phones and tablets */}
-          <div className="flex items-center justify-between gap-4 lg:col-span-4 lg:block">
+          <div className="flex items-center justify-between gap-4 lg:col-span-3 lg:block">
             <Link href="/" aria-label="Ideation Architect, home" className="inline-block">
               <Wordmark />
             </Link>
-            <p className="mt-4 hidden max-w-sm text-sm text-on-umber-muted lg:block">{blurb}</p>
+            <p className="mt-3 hidden max-w-xs text-sm text-on-umber-muted lg:block">{blurb}</p>
             <div className="flex gap-2 lg:hidden">
               {contact.phone ? <ContactButton href={telHref(contact.phone)} icon="phone" label={`Call ${contact.phone}`} track="click_phone" /> : null}
               {contact.whatsapp ? (
@@ -82,7 +82,7 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
           {/* Desktop: all services in two columns */}
           <nav aria-label="Footer services" className="hidden lg:col-span-4 lg:block">
             <FooterHeading>Services</FooterHeading>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
               {services.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={linkClass}>
@@ -98,7 +98,7 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
             <span className="hidden lg:block">
               <FooterHeading>Studio</FooterHeading>
             </span>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm lg:mt-3 lg:block lg:space-y-1.5">
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm lg:mt-3 lg:block lg:space-y-1">
               <li className="lg:hidden">
                 <Link href="/services" className={linkClass}>
                   Services
@@ -115,9 +115,9 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
           </nav>
 
           {/* Desktop: contact details */}
-          <address className="hidden text-sm not-italic lg:col-span-2 lg:block">
+          <address className="hidden text-sm not-italic lg:col-span-3 lg:block">
             <FooterHeading>Contact</FooterHeading>
-            <ul className="mt-3 space-y-1.5">
+            <ul className="mt-3 space-y-1">
               {contact.phone ? (
                 <li>
                   <a href={telHref(contact.phone)} className={linkClass} data-track="click_phone" data-track-location="footer">
@@ -151,7 +151,7 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
           </address>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-umber-line pt-4 text-xs text-on-umber-muted sm:flex-row sm:items-center sm:justify-between lg:mt-8">
+        <div className="mt-6 flex flex-col gap-2 border-t border-umber-line pt-4 text-xs text-on-umber-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Ideation Architect</p>
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
             {socials.map((social) => (

@@ -15,7 +15,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "seed:demo": "sanity exec sanity/seed/seed-demo.ts --with-user-token",
+    "demo:remove": "sanity exec sanity/seed/remove-demo.ts --with-user-token"
   },
   "dependencies": {
     "@sanity/image-url": "2.2.0",

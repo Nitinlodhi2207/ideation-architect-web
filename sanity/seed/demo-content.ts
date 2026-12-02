@@ -522,7 +522,7 @@ const articles: SeedDocument[] = [
     slug: slug('building-permission-in-bhopal-what-to-prepare'),
     excerpt:
       'A plain-language checklist of the drawings and documents to gather before applying, and the common gaps that cause delays.',
-    coverImage: image('architectDrawing'),
+    coverImage: image('constructionRebar'),
     author: ref('author-studio'),
     category: ref('blog-category-approvals'),
     publishedAt: '2026-11-10T09:00:00+05:30',

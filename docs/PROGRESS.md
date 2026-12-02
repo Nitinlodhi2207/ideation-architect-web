@@ -1,5 +1,17 @@
 # Progress Log
 
+## 2026-12-02 — Seven homepage changes (requested), mobile first
+
+1. Hero in 16:9 (desktop: whole hero; phones: photo, text below), no overflow at 8 sizes.
+2. About-the-studio statement in a framed panel with sine-wave contour lines and a button.
+3. Projects get a videos list; Recent work shows reels in a swipe row that play in a modal; project pages list their videos. Sample video: Blender Foundation’s Big Buck Bunny (open licence), for testing only.
+4. Services as framed image tiles with drawing-sheet crop marks (grid; swipe row on phones).
+5. Why-choose-us rebuilt as a blueprint sheet with icons and dimension lines.
+6. Journal → Articles everywhere; article images 4:5 (cards, article page, inline images).
+7. Compact footer: under 40% of the screen at every size.
+- Also: swapped the demo article photo that showed another firm’s logo; scroll padding on swipe rows.
+- Verified: unit 141/141, e2e 164 passed / 58 skipped by design (incl. new size checks at 8 screen sizes), build. Instagram/Vimeo/mp4 playback not browser-tested (I-029).
+
 ## 2026-11-26 — Homepage restructure and new typeface (requested)
 
 - Researched homepage structure of leading Indian practices (readable: Studio Lotus, Morphogenesis, Archohm; partial or unreadable: Sanjay Puri, Abin, DCOOP, Studio Mumbai, Spasm, C.P. Kumar, Hiren Patel). Font names could not be read from any site.

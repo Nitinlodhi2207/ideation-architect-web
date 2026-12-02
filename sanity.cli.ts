@@ -1,4 +1,12 @@
+import { loadEnvFile } from 'node:process'
+
 import { defineCliConfig } from 'sanity/cli'
+
+try {
+  loadEnvFile('.env.local')
+} catch {
+  // Optional when env vars are supplied by the shell or CI.
+}
 
 /**
  * Sanity CLI configuration (typegen, dataset import/export, deploy).

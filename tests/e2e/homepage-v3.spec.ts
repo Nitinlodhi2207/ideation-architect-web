@@ -57,7 +57,7 @@ test('footer stays within 40% of the screen on other pages too', async ({ page }
 test('2. about-the-studio statement sits in a framed panel with a call to action', async ({ page }) => {
   await page.goto('/')
   const panel = page.locator('main section').nth(1)
-  await expect(panel.locator('svg path')).toHaveCount(9) // decorative waves
+  await expect(panel.locator('svg[preserveAspectRatio="none"] path')).toHaveCount(9) // decorative waves
   await expect(panel.getByRole('link', { name: 'About the studio' })).toHaveAttribute('href', '/about')
 })
 
@@ -98,7 +98,7 @@ test('5. why-choose-us is a blueprint sheet with four numbered reasons', async (
 test('6. "Articles" replaces "Journal" and article images are 4:5', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByText('Journal', { exact: true })).toHaveCount(0)
-  await expect(page.locator('header').getByRole('link', { name: 'Articles' }).first()).toBeAttached()
+  await expect(page.locator('header a[href="/blog"]').first()).toHaveText('Articles')
   for (const path of ['/', '/blog', '/blog/vastu-basics-for-a-new-home-plan']) {
     await page.goto(path)
     const images = page.locator('[data-article-image]')

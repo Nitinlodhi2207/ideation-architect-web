@@ -40,7 +40,7 @@ export function Gallery({ items, title }: { items: GalleryItem[]; title: string 
 
   return (
     <>
-      <ul className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+      <ul data-gallery className="grid gap-4 sm:grid-cols-2 sm:gap-6">
         {items.map((item, i) => (
           <li key={item.key} className={cn(i % 3 === 0 && 'sm:col-span-2')}>
             <figure>

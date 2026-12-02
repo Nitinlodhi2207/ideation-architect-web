@@ -1,7 +1,8 @@
 import type { SchemaTypeDefinition } from 'sanity'
 
-/**
- * Studio schema registry. Document, object and section types are added in
- * Phase 3 (see docs/ARCHITECTURE.md §6).
- */
-export const schemaTypes: SchemaTypeDefinition[] = []
+import { documentTypes } from './documents'
+import { objectTypes } from './objects'
+import { sectionTypes } from './sections'
+
+/** Studio schema registry for documents, page-builder sections and objects. */
+export const schemaTypes: SchemaTypeDefinition[] = [...objectTypes, ...sectionTypes, ...documentTypes]

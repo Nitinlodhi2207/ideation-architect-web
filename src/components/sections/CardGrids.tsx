@@ -27,9 +27,10 @@ export function ServicesGridSection({ eyebrow, title, intro, link, tone = 'umber
     <Section tone={tone}>
       <Container>
         <SectionIntro eyebrow={eyebrow ?? undefined} title={title} intro={intro ?? undefined} action={link ?? undefined} />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:mt-14 lg:grid-cols-3">
+        {/* Phones: swipe sideways (the next tile peeks in). Tablet and desktop: grid. */}
+        <ul className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:mt-14 lg:grid-cols-3">
           {items.map((service, index) => (
-            <li key={service.slug}>
+            <li key={service.slug} className="w-[84%] shrink-0 snap-start sm:w-auto">
               <ServiceTile
                 index={index + 1}
                 title={service.title}
@@ -46,11 +47,19 @@ export function ServicesGridSection({ eyebrow, title, intro, link, tone = 'umber
 }
 
 /** Project cards (featured, selected, or related to a service). */
-export function ProjectsShowcaseSection({ eyebrow, title, intro, link, tone, projects }: GridIntro & { projects: ProjectCardResult[] }) {
+export function ProjectsShowcaseSection({
+  eyebrow,
+  title,
+  intro,
+  link,
+  tone,
+  projects,
+  showReels = false,
+}: GridIntro & { projects: ProjectCardResult[]; /** Show the projects' reels and videos below the grid. */ showReels?: boolean }) {
   const items = projects.filter((p): p is ProjectCardResult & { title: string; slug: string } => Boolean(p.title && p.slug))
   if (!items.length) return null
   const featured = items.length >= 3
-  const reels = items.flatMap((project) =>
+  const reels = !showReels ? [] : items.flatMap((project) =>
     (project.videos ?? []).flatMap((video) => (video.url ? [{ key: `${project.slug}-${video._key}`, url: video.url, title: video.title ?? project.title, project }] : [])),
   )
   return (
@@ -85,7 +94,7 @@ export function ProjectsShowcaseSection({ eyebrow, title, intro, link, tone, pro
               <p className="hidden text-sm text-(--muted-fg) sm:block">From our projects on Instagram and YouTube</p>
             </div>
             {/* Phones: swipe sideways. Desktop: a row of reels. */}
-            <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
+            <ul className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
               {reels.map((reel) => (
                 <li key={reel.key} className="w-[62%] shrink-0 snap-start sm:w-[38%] lg:w-auto">
                   <VideoCard url={reel.url} title={reel.title} caption={reel.project.title} poster={toImage(reel.project.image)} />
@@ -107,9 +116,10 @@ export function ArticlesListSection({ eyebrow, title, link, tone, articles }: Om
     <Section tone={tone}>
       <Container>
         <SectionIntro eyebrow={eyebrow ?? undefined} title={title} action={link ?? undefined} />
-        <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Phones: swipe sideways. Tablet and desktop: grid. Images keep 4:5 everywhere. */}
+        <ul className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 sm:overflow-visible sm:px-0 lg:grid-cols-3">
           {items.map((article) => (
-            <li key={article.slug}>
+            <li key={article.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
               <ArticleCard
                 title={article.title}
                 href={`/blog/${article.slug}`}

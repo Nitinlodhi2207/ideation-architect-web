@@ -113,7 +113,7 @@ test.describe('project filter', () => {
 
 test('project gallery: opens, moves with arrow keys, closes and restores focus', async ({ page }) => {
   await page.goto('/projects/house-with-a-timber-court')
-  const thumbnails = page.locator('main figure button')
+  const thumbnails = page.locator('[data-gallery] figure button')
   await expect(thumbnails).toHaveCount(3)
   await thumbnails.nth(0).click()
   const dialog = page.getByRole('dialog')
@@ -180,7 +180,7 @@ test.describe('contact form (layout only until Phase 6)', () => {
     await page.getByLabel('Your name').fill('Early Typist')
     await page.getByText('A general question').click()
     release()
-    await expect(page.getByLabel('Message')).toBeVisible()
+    await expect(page.getByLabel('Message', { exact: true })).toBeVisible()
     await expect(page.getByLabel('Your name')).toHaveValue('Early Typist')
   })
 
@@ -188,7 +188,7 @@ test.describe('contact form (layout only until Phase 6)', () => {
     await page.goto('/contact')
     await page.getByRole('radio', { name: 'A new project' }).focus()
     await page.keyboard.press('ArrowRight')
-    await expect(page.getByLabel('Message')).toBeVisible()
+    await expect(page.getByLabel('Message', { exact: true })).toBeVisible()
     await expect(page.getByLabel('Service required')).toHaveCount(0)
   })
 })

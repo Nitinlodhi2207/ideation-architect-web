@@ -130,6 +130,7 @@ function renderSection(section: SectionResult, contact: ContactInfo, nextTone: (
       if (!section.title || !section.projects?.length) return null
       return (
         <ProjectsShowcaseSection
+          showReels
           tone={nextTone()}
           eyebrow={section.eyebrow}
           title={section.title}
