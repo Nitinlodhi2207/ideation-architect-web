@@ -31,23 +31,25 @@ interface SectionRendererProps {
   contact: ContactInfo
   /** Tone of the first band; pick the one that contrasts with what precedes it. */
   firstTone?: 'canvas' | 'sand'
+  /** Hide lengthy intro/description lines and turn tall sections into horizontal swipe rows on mobile. */
+  compactMobile?: boolean
 }
 
-export function SectionRenderer({ sections, contact, firstTone = 'sand' }: SectionRendererProps) {
+export function SectionRenderer({ sections, contact, firstTone = 'sand', compactMobile = false }: SectionRendererProps) {
   let bandIndex = firstTone === 'sand' ? 0 : 1
   const nextTone = (): SectionTone => (bandIndex++ % 2 === 0 ? 'sand' : 'canvas')
 
   return (
     <>
       {sections.map((section) => {
-        const node = renderSection(section, contact, nextTone)
+        const node = renderSection(section, contact, nextTone, compactMobile)
         return node ? <Fragment key={section._key}>{node}</Fragment> : null
       })}
     </>
   )
 }
 
-function renderSection(section: SectionResult, contact: ContactInfo, nextTone: () => SectionTone): ReactNode {
+function renderSection(section: SectionResult, contact: ContactInfo, nextTone: () => SectionTone, compactMobile: boolean): ReactNode {
   switch (section._type) {
     case 'hero':
       if (!section.heading) return null
@@ -105,7 +107,7 @@ function renderSection(section: SectionResult, contact: ContactInfo, nextTone: (
         item.title ? [{ key: item._key, title: item.title, text: item.text, icon: item.icon }] : [],
       )
       if (!section.title || !items.length) return null
-      return <Pillars tone={nextTone()} eyebrow={section.eyebrow} title={section.title} items={items} />
+      return <Pillars tone={nextTone()} eyebrow={section.eyebrow} title={section.title} items={items} compactMobile={compactMobile} />
     }
 
     case 'featureList': {
@@ -123,6 +125,7 @@ function renderSection(section: SectionResult, contact: ContactInfo, nextTone: (
           intro={section.intro}
           link={toLink(section.link)}
           services={section.services}
+          compactMobile={compactMobile}
         />
       )
 
@@ -137,13 +140,14 @@ function renderSection(section: SectionResult, contact: ContactInfo, nextTone: (
           intro={section.intro}
           link={toLink(section.link)}
           projects={section.projects}
+          compactMobile={compactMobile}
         />
       )
 
     case 'processSteps': {
       const steps = (section.steps ?? []).flatMap((step) => (step.title ? [{ key: step._key, title: step.title, text: step.text }] : []))
       if (!section.title || !steps.length) return null
-      return <ProcessSteps tone={nextTone()} eyebrow={section.eyebrow} title={section.title} intro={section.intro} steps={steps} />
+      return <ProcessSteps tone={nextTone()} eyebrow={section.eyebrow} title={section.title} intro={section.intro} steps={steps} compactMobile={compactMobile} />
     }
 
     case 'faqBlock': {
@@ -151,7 +155,7 @@ function renderSection(section: SectionResult, contact: ContactInfo, nextTone: (
         faq.question && faq.answer ? [{ key: faq._key, question: faq.question, answer: faq.answer }] : [],
       )
       if (!section.title || !items.length) return null
-      return <FaqSection tone={nextTone()} eyebrow={section.eyebrow} title={section.title} intro={section.intro} items={items} />
+      return <FaqSection tone={nextTone()} eyebrow={section.eyebrow} title={section.title} intro={section.intro} items={items} compactMobile={compactMobile} />
     }
 
     case 'articlesList':
@@ -163,6 +167,7 @@ function renderSection(section: SectionResult, contact: ContactInfo, nextTone: (
           title={section.title}
           link={toLink(section.link)}
           articles={section.articles}
+          compactMobile={compactMobile}
         />
       )
 
@@ -178,6 +183,7 @@ function renderSection(section: SectionResult, contact: ContactInfo, nextTone: (
           contact={contact}
           showWhatsApp={section.showWhatsApp ?? true}
           showPhone={section.showPhone ?? true}
+          compactMobile={compactMobile}
         />
       )
     }

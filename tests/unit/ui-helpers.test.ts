@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { MOBILE_NAV_TABS } from '@/components/layout/MobileBottomNav'
 import { isActivePath } from '@/components/layout/NavLinks'
 import { mailtoHref, telHref, toInternationalDigits, whatsappHref } from '@/lib/contact'
 import imageLoader from '@/lib/image-loader'
@@ -67,5 +68,15 @@ describe('navigation active state', () => {
     ['/blog', '/projects', false],
   ])('pathname %s, link %s → %s', (pathname, href, expected) => {
     expect(isActivePath(pathname, href)).toBe(expected)
+  })
+
+  it('defines the five mobile bottom navigation tabs in order', () => {
+    expect(MOBILE_NAV_TABS.map(({ label, href }) => ({ label, href }))).toEqual([
+      { label: 'Home', href: '/' },
+      { label: 'Services', href: '/services' },
+      { label: 'Projects', href: '/projects' },
+      { label: 'Articles', href: '/blog' },
+      { label: 'Contact', href: '/contact' },
+    ])
   })
 })

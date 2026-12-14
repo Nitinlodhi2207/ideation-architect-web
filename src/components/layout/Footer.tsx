@@ -31,6 +31,10 @@ function FooterHeading({ children }: { children: string }) {
   return <h2 className="type-eyebrow text-on-umber-muted">{children}</h2>
 }
 
+function shortLegalLabel(label: string): string {
+  return label.replace(/\s+policy$/i, '')
+}
+
 function ContactButton({ href, icon, label, track, external }: { href: string; icon: IconName; label: string; track: string; external?: boolean }) {
   return (
     <a
@@ -39,16 +43,17 @@ function ContactButton({ href, icon, label, track, external }: { href: string; i
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       data-track={track}
       data-track-location="footer"
-      className="inline-flex size-11 items-center justify-center rounded-full border border-umber-line text-on-umber transition-colors hover:border-accent hover:bg-accent hover:text-white"
+      className="inline-flex size-9 items-center justify-center rounded-full border border-umber-line text-on-umber transition-colors hover:border-accent hover:bg-accent hover:text-white sm:size-10"
     >
-      <Icon name={icon} />
+      <Icon name={icon} className="size-4 sm:size-5" />
     </a>
   )
 }
 
 /**
  * Compact footer: never taller than 40% of the screen (checked by an e2e test).
- * Phones: logo with call / WhatsApp / email buttons, one line of links, legal line.
+ * Phones: logo with call / WhatsApp / email buttons, compact links (incl. short Privacy)
+ * above a single copyright + social icons row.
  * Desktop: brand, services, studio links and contact details in one band.
  */
 export async function Footer({ blurb, services, studioLinks, legalLinks, contact, socials }: FooterProps) {
@@ -56,15 +61,15 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
 
   return (
     <footer className="surface-umber bg-umber text-on-umber">
-      <Container className="pt-7 pb-5 lg:pt-8">
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+      <Container className="pt-4 pb-3.5 lg:pt-8 lg:pb-5">
+        <div className="grid gap-3 lg:grid-cols-12 lg:gap-10">
           {/* Brand, plus quick contact buttons on phones and tablets */}
           <div className="flex items-center justify-between gap-4 lg:col-span-3 lg:block">
             <Link href="/" aria-label="Ideation Architect, home" className="inline-block">
-              <Wordmark />
+              <Wordmark surface="dark" />
             </Link>
             <p className="mt-3 hidden max-w-xs text-sm text-on-umber-muted lg:block">{blurb}</p>
-            <div className="flex gap-2 lg:hidden">
+            <div className="flex gap-1.5 lg:hidden">
               {contact.phone ? <ContactButton href={telHref(contact.phone)} icon="phone" label={`Call ${contact.phone}`} track="click_phone" /> : null}
               {contact.whatsapp ? (
                 <ContactButton
@@ -93,12 +98,12 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
             </ul>
           </nav>
 
-          {/* Studio links: one wrapping line on phones, a column on desktop */}
+          {/* Studio links: compact wrapping line on phones (with short legal link above socials), column on desktop */}
           <nav aria-label="Footer" className="lg:col-span-2">
             <span className="hidden lg:block">
               <FooterHeading>Studio</FooterHeading>
             </span>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm lg:mt-3 lg:block lg:space-y-1">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm lg:mt-3 lg:block lg:space-y-1">
               <li className="lg:hidden">
                 <Link href="/services" className={linkClass}>
                   Services
@@ -108,6 +113,13 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
                 <li key={item.href}>
                   <Link href={item.href} className={linkClass}>
                     {item.label}
+                  </Link>
+                </li>
+              ))}
+              {legalLinks.map((item) => (
+                <li key={item.href} className="lg:hidden">
+                  <Link href={item.href} aria-label={item.label} className={linkClass}>
+                    {shortLegalLabel(item.label)}
                   </Link>
                 </li>
               ))}
@@ -151,24 +163,39 @@ export async function Footer({ blurb, services, studioLinks, legalLinks, contact
           </address>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-umber-line pt-4 text-xs text-on-umber-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-umber-line pt-3 text-xs text-on-umber-muted lg:mt-6 lg:pt-4">
           <p>© {year} Ideation Architect</p>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1">
-            {socials.map((social) => (
-              <li key={social.platform}>
-                <a href={social.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  {SOCIAL_LABELS[social.platform]}
-                </a>
-              </li>
-            ))}
-            {legalLinks.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {socials.length ? (
+              <ul className="flex items-center gap-1.5 lg:gap-2" aria-label="Social media">
+                {socials.map((social) => (
+                  <li key={social.platform}>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={SOCIAL_LABELS[social.platform]}
+                      title={SOCIAL_LABELS[social.platform]}
+                      className="inline-flex size-8 items-center justify-center rounded-full border border-umber-line text-on-umber transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-white lg:size-9"
+                    >
+                      <Icon name={social.platform} className="size-3.5 lg:size-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {legalLinks.length ? (
+              <ul className="hidden flex-wrap items-center gap-x-4 gap-y-1 lg:flex">
+                {legalLinks.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={linkClass}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
         </div>
       </Container>
     </footer>

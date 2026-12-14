@@ -6,6 +6,7 @@ import { ServiceCard } from '@/components/cards/ServiceCard'
 import { SelectField, TextAreaField, TextField } from '@/components/forms/Fields'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav'
 import { SkipLink } from '@/components/layout/SkipLink'
 import { Hero } from '@/components/sections/Hero'
 import { SectionIntro } from '@/components/sections/SectionIntro'
@@ -233,6 +234,7 @@ export default function DesignSystemPage() {
         socials={sampleSocials}
         cta={sampleCta}
       />
+      <MobileBottomNav />
     </>
   )
 }

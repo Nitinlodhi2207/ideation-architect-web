@@ -26,8 +26,8 @@ describe('site layout query', () => {
   it('maps the address into display lines without empty parts', async () => {
     const result = await queryLocalDataset<SiteLayoutResult>(SITE_LAYOUT_QUERY)
     expect(toContactInfo(result.settings?.contact).addressLines).toEqual([
-      '[Placeholder] Studio address',
-      'Bhopal, Madhya Pradesh',
+      'Second Floor, Aakansha Building, 219, Near Vishal Mega Mart, ZONE 01, Maharana Pratap Nagar',
+      'Bhopal, Madhya Pradesh 462011',
     ])
   })
 })

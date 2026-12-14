@@ -8,7 +8,7 @@
  *      and they are removed in bulk before launch.
  *   2. REAL entities with DRAFT copy: services, site settings, home, taxonomy.
  *      These stay; their wording is a draft for client review (docs/CONTENT_REQUIREMENTS.md).
- *   3. PLACEHOLDER business details (phone, email, address, hours), detected
+ *   3. PLACEHOLDER business details (e.g. hours), detected
  *      by `isPlaceholder()` and never emitted as structured data.
  *
  * Copy rules: no invented numbers, prices, timelines, awards or credentials.
@@ -31,22 +31,23 @@ const siteSettings: SeedDocument = {
   description:
     'An architecture and interior design studio in Bhopal, designing practical, Vastu-compliant homes for families.',
   contact: {
-    phone: '+91 00000 00000',
-    whatsapp: '+91 00000 00000',
-    email: 'hello@example.com',
+    phone: '+91 95895 48866',
+    whatsapp: '+91 95895 48866',
+    email: 'Info@ideationarchitect.in',
     address: {
-      street: '[Placeholder] Studio address',
+      street: 'Second Floor, Aakansha Building, 219, Near Vishal Mega Mart',
+      locality: 'ZONE 01, Maharana Pratap Nagar',
       city: 'Bhopal',
       state: 'Madhya Pradesh',
-      postalCode: '',
+      postalCode: '462011',
     },
     hours: '[Placeholder] Mon–Sat, 10:00–19:00',
   },
   socialLinks: keyed([
-    { platform: 'instagram', url: 'https://www.instagram.com/' },
-    { platform: 'facebook', url: 'https://www.facebook.com/' },
-    { platform: 'pinterest', url: 'https://www.pinterest.com/' },
-    { platform: 'linkedin', url: 'https://www.linkedin.com/' },
+    { platform: 'linkedin', url: 'https://www.linkedin.com/company/ideation-architectt/' },
+    { platform: 'instagram', url: 'https://www.instagram.com/ideation_architect/' },
+    { platform: 'facebook', url: 'https://www.facebook.com/p/Ideation-Architect-61580131855469/' },
+    { platform: 'youtube', url: 'https://www.youtube.com/@IdeationArchitect' },
   ]),
   mainNav: keyed([
     { label: 'Services', href: '/services' },

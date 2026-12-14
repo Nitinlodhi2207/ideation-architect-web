@@ -1,7 +1,7 @@
 import { SiteImage } from '@/components/media/SiteImage'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
-import { Emphasized, Eyebrow, Heading } from '@/components/ui/Typography'
+import { Emphasized, Eyebrow } from '@/components/ui/Typography'
 import type { NavLinkItem, SiteImageData } from '@/types/site'
 
 export interface HeroProps {
@@ -39,16 +39,16 @@ export function Hero({ eyebrow, heading, emphasis, intro, primaryCta, secondaryC
         />
       </div>
 
-      <Container className="pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-0 lg:pb-12 xl:pb-16">
+      <Container className="pt-4 pb-6 sm:pt-6 sm:pb-8 lg:pt-0 lg:pb-12 xl:pb-16">
         {eyebrow ? <Eyebrow className="text-on-umber">{eyebrow}</Eyebrow> : null}
-        <Heading level={1} size="hero" className="mt-5 max-w-[14ch] text-white lg:mt-6">
+        <h1 className="mt-2.5 max-w-[16ch] font-display text-[1.875rem] leading-[1.02] font-extrabold tracking-[-0.01em] text-balance text-white uppercase [font-stretch:125%] sm:mt-4 sm:text-[2.75rem] lg:mt-6 lg:max-w-[14ch] lg:type-hero">
           <Emphasized text={heading} emphasis={emphasis} />
-        </Heading>
+        </h1>
 
-        <div className="mt-8 grid gap-6 border-t border-(--rule) pt-6 lg:mt-10 lg:grid-cols-12 lg:items-start lg:gap-10 lg:pt-8">
-          {intro ? <p className="type-lead max-w-[36rem] text-on-umber lg:col-span-5">{intro}</p> : null}
+        <div className="mt-5 lg:mt-10 lg:grid lg:grid-cols-12 lg:items-start lg:gap-10 lg:border-t lg:border-(--rule) lg:pt-8">
+          {intro ? <p className="type-lead hidden max-w-[36rem] text-on-umber lg:col-span-5 lg:block">{intro}</p> : null}
           {highlights?.length ? (
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem] lg:col-span-3 lg:col-start-7 lg:block lg:space-y-2.5">
+            <ul className="hidden text-[0.9375rem] lg:col-span-3 lg:col-start-7 lg:block lg:space-y-2.5">
               {highlights.map((item) => (
                 <li key={item} className="flex items-center gap-3">
                   <span aria-hidden="true" className="size-1.5 rotate-45 bg-accent-on-dark" />
@@ -58,14 +58,33 @@ export function Hero({ eyebrow, heading, emphasis, intro, primaryCta, secondaryC
             </ul>
           ) : null}
           {primaryCta || secondaryCta ? (
-            <div className="grid grid-cols-2 gap-3 lg:col-span-3 lg:col-start-10 lg:grid-cols-1">
+            <div className="grid grid-cols-2 gap-2.5 lg:col-span-3 lg:col-start-10 lg:grid-cols-1 lg:gap-3">
               {primaryCta ? (
-                <ButtonLink href={primaryCta.href} variant="accent" size="lg" icon="arrow-right" className="col-span-2 lg:col-span-1">
+                <ButtonLink
+                  href={primaryCta.href}
+                  variant="accent"
+                  size="md"
+                  icon="arrow-right"
+                  className={
+                    secondaryCta
+                      ? 'h-11 gap-1.5 px-2.5 text-[0.8125rem] sm:h-12 sm:gap-2.5 sm:px-6 sm:text-[0.9375rem] lg:h-14 lg:px-7 lg:text-base'
+                      : 'col-span-2 lg:col-span-1 lg:h-14 lg:px-7 lg:text-base'
+                  }
+                >
                   {primaryCta.label}
                 </ButtonLink>
               ) : null}
               {secondaryCta ? (
-                <ButtonLink href={secondaryCta.href} variant="outline-light" size="lg" className="col-span-2 lg:col-span-1">
+                <ButtonLink
+                  href={secondaryCta.href}
+                  variant="outline-light"
+                  size="md"
+                  className={
+                    primaryCta
+                      ? 'h-11 gap-1.5 px-2.5 text-[0.8125rem] sm:h-12 sm:gap-2.5 sm:px-6 sm:text-[0.9375rem] lg:h-14 lg:px-7 lg:text-base'
+                      : 'col-span-2 lg:col-span-1 lg:h-14 lg:px-7 lg:text-base'
+                  }
+                >
                   {secondaryCta.label}
                 </ButtonLink>
               ) : null}

@@ -4,11 +4,11 @@ import { getSiteLayout } from '@/lib/content/site-settings'
 
 import { Footer } from './Footer'
 import { Header } from './Header'
-import { MobileContactBar } from './MobileContactBar'
+import { MobileBottomNav } from './MobileBottomNav'
 import { SkipLink } from './SkipLink'
 
 /**
- * Header, main landmark, footer and mobile contact bar. Shared by the public
+ * Header, main landmark, footer and mobile bottom navigation. Shared by the public
  * layout and the root 404 page. Everything comes from the CMS (D-003).
  */
 export async function SiteShell({ children }: { children: ReactNode }) {
@@ -28,7 +28,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         socials={site.socials}
         cta={site.cta}
       />
-      <MobileContactBar contact={site.contact} cta={site.cta} />
+      <MobileBottomNav />
     </>
   )
 }

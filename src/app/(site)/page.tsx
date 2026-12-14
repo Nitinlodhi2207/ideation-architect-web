@@ -19,5 +19,5 @@ export default async function HomePage() {
   const [home, site] = await Promise.all([getHomePage(), getSiteLayout()])
   if (!home?.sections?.length) notFound()
 
-  return <SectionRenderer sections={home.sections} contact={site.contact} />
+  return <SectionRenderer sections={home.sections} contact={site.contact} compactMobile />
 }

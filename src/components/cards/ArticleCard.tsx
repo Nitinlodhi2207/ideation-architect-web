@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { SiteImage } from '@/components/media/SiteImage'
+import { cn } from '@/lib/cn'
 import type { SiteImageData } from '@/types/site'
 
 export interface ArticleCardProps {
@@ -14,10 +15,21 @@ export interface ArticleCardProps {
   dateTime?: string | null
   image: SiteImageData | null
   headingLevel?: 2 | 3
+  compactMobile?: boolean
 }
 
 /** Article card: 4:5 portrait image, category and date, bold title, short excerpt. Whole card clickable. */
-export function ArticleCard({ title, href, excerpt, category, date, dateTime, image, headingLevel = 3 }: ArticleCardProps) {
+export function ArticleCard({
+  title,
+  href,
+  excerpt,
+  category,
+  date,
+  dateTime,
+  image,
+  headingLevel = 3,
+  compactMobile = false,
+}: ArticleCardProps) {
   const HeadingTag = `h${headingLevel}` as const
   return (
     <article className="group relative">
@@ -36,16 +48,22 @@ export function ArticleCard({ title, href, excerpt, category, date, dateTime, im
         ) : null}
       </div>
       {date ? (
-        <p className="mt-5 type-eyebrow text-muted">
+        <p className={cn('type-eyebrow text-muted', compactMobile ? 'mt-3 lg:mt-5' : 'mt-5')}>
           <time dateTime={dateTime ?? undefined}>{date}</time>
         </p>
       ) : null}
-      <HeadingTag className="mt-2 type-h4">
+      <HeadingTag
+        className={cn(
+          compactMobile
+            ? 'mt-1.5 line-clamp-2 font-display text-[1rem] leading-snug font-semibold lg:mt-2 lg:line-clamp-none lg:type-h4'
+            : 'mt-2 type-h4',
+        )}
+      >
         <Link href={href} className="decoration-1 underline-offset-[0.2em] group-hover:underline after:absolute after:inset-0 after:content-['']">
           {title}
         </Link>
       </HeadingTag>
-      {excerpt ? <p className="mt-2 line-clamp-3 text-muted">{excerpt}</p> : null}
+      {excerpt ? <p className={cn('mt-2 line-clamp-3 text-muted', compactMobile && 'hidden lg:line-clamp-3 lg:block')}>{excerpt}</p> : null}
     </article>
   )
 }

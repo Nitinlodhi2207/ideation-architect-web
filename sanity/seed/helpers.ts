@@ -53,29 +53,67 @@ export const demoImageAssets: SeedDocument[] = (Object.keys(demoImages) as DemoI
   source: { name: 'unsplash', url: demoImages[key].url },
 }))
 
-type BlockInput = string | { h2: string } | { h3: string } | { li: string } | { callout: string }
+type TextPart = string | { text: string; strong?: boolean; href?: string }
+type BlockInput =
+  | string
+  | { h2: string }
+  | { h3: string }
+  | { li: string | TextPart[] }
+  | { parts: TextPart[] }
+  | { callout: string }
 
-/** Portable Text from plain strings: paragraphs, headings, bullet items and callouts. */
+function toSpansAndMarkDefs(parts: TextPart[], blockKey: string) {
+  const markDefs: Array<{ _key: string; _type: 'link'; href: string }> = []
+  const children = parts.map((part, idx) => {
+    const p = typeof part === 'string' ? { text: part } : part
+    const marks: string[] = []
+    if (p.strong) marks.push('strong')
+    if (p.href) {
+      const markKey = `${blockKey}m${markDefs.length + 1}`
+      markDefs.push({ _key: markKey, _type: 'link', href: p.href })
+      marks.push(markKey)
+    }
+    return { _type: 'span' as const, _key: `${blockKey}s${idx + 1}`, text: p.text, marks }
+  })
+  return { markDefs, children }
+}
+
+/** Portable Text from plain strings or structured spans: paragraphs, headings, bullet items and callouts. */
 export function blocks(...items: BlockInput[]) {
   return items.map((item, index) => {
     const key = `b${index + 1}`
     if (typeof item === 'object' && 'callout' in item) return { _type: 'callout', _key: key, text: item.callout }
 
-    const [style, text] =
+    const isBullet = typeof item === 'object' && 'li' in item
+    const style =
+      typeof item === 'object' && 'h2' in item
+        ? 'h2'
+        : typeof item === 'object' && 'h3' in item
+          ? 'h3'
+          : 'normal'
+
+    const parts: TextPart[] =
       typeof item === 'string'
-        ? ['normal', item]
+        ? [item]
         : 'h2' in item
-          ? ['h2', item.h2]
+          ? [item.h2]
           : 'h3' in item
-            ? ['h3', item.h3]
-            : ['normal', item.li]
+            ? [item.h3]
+            : 'parts' in item
+              ? item.parts
+              : Array.isArray(item.li)
+                ? item.li
+                : [item.li]
+
+    const { markDefs, children } = toSpansAndMarkDefs(parts, key)
+
     return {
       _type: 'block',
       _key: key,
       style,
-      ...(typeof item === 'object' && 'li' in item ? { listItem: 'bullet', level: 1 } : {}),
-      markDefs: [],
-      children: [{ _type: 'span', _key: `${key}s1`, text, marks: [] }],
+      ...(isBullet ? { listItem: 'bullet', level: 1 } : {}),
+      markDefs,
+      children,
     }
   })
 }

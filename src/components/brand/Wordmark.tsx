@@ -1,17 +1,37 @@
+import Image from 'next/image'
+
 import { cn } from '@/lib/cn'
 
+interface WordmarkProps {
+  className?: string
+  /** Dark surfaces (like the umber footer) place the colour logo on a warm-paper badge for contrast. */
+  surface?: 'light' | 'dark'
+}
+
 /**
- * PLACEHOLDER LOGO (ISSUES I-001, DECISIONS C-005).
- * Typographic wordmark in the brand fonts, used until Midgrow delivers the
- * final logo files. It will then be replaced by the logo uploaded in Sanity
- * Site Settings.
+ * Official Ideation Architect brand mark (`public/images/ideation-architect-logo.png`).
+ * Always placed inside a link with `aria-label="Ideation Architect, home"`, so the image is decorative (`alt=""`).
  */
-export function Wordmark({ className }: { className?: string }) {
-  return (
-    <span className={cn('inline-flex flex-col leading-none', className)}>
-      <span className="font-display text-[1.3rem] font-extrabold tracking-[-0.02em] [font-stretch:115%]">Ideation</span>
-      {/* The space keeps the text content "Ideation Architect" (WCAG 2.5.3 Label in Name). */}{' '}
-      <span className="mt-[0.3rem] text-[0.59rem] font-semibold tracking-[0.46em] uppercase">Architect</span>
-    </span>
+export function Wordmark({ className, surface = 'light' }: WordmarkProps) {
+  const img = (
+    <Image
+      src="/images/ideation-architect-logo.png"
+      alt=""
+      width={1080}
+      height={575}
+      sizes="(min-width: 1024px) 120px, 100px"
+      loading="eager"
+      className={cn(
+        'w-auto object-contain',
+        surface === 'dark' ? 'h-9 lg:h-10' : 'h-11 sm:h-12',
+        surface === 'light' && className,
+      )}
+    />
   )
+
+  if (surface === 'dark') {
+    return <span className={cn('inline-flex items-center rounded-md bg-paper px-2.5 py-1.5', className)}>{img}</span>
+  }
+
+  return img
 }

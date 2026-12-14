@@ -17,26 +17,42 @@ interface GridIntro {
   intro?: string | null
   link?: NavLinkItem | null
   tone?: SectionTone
+  compactMobile?: boolean
 }
 
 /** Services as framed image tiles on the dark umber band. Renders nothing if no services are published. */
-export function ServicesGridSection({ eyebrow, title, intro, link, tone = 'umber', services }: GridIntro & { services: ServiceCardResult[] }) {
+export function ServicesGridSection({
+  eyebrow,
+  title,
+  intro,
+  link,
+  tone = 'umber',
+  compactMobile = false,
+  services,
+}: GridIntro & { services: ServiceCardResult[] }) {
   const items = services.filter((s): s is ServiceCardResult & { title: string; slug: string } => Boolean(s.title && s.slug))
   if (!items.length) return null
   return (
     <Section tone={tone}>
       <Container>
-        <SectionIntro eyebrow={eyebrow ?? undefined} title={title} intro={intro ?? undefined} action={link ?? undefined} />
+        <SectionIntro
+          eyebrow={eyebrow ?? undefined}
+          title={title}
+          intro={intro ?? undefined}
+          action={link ?? undefined}
+          compactMobile={compactMobile}
+        />
         {/* Phones: swipe sideways (the next tile peeks in). Tablet and desktop: grid. */}
-        <ul className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:mt-14 lg:grid-cols-3">
+        <ul className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:mt-14 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {items.map((service, index) => (
-            <li key={service.slug} className="w-[84%] shrink-0 snap-start sm:w-auto">
+            <li key={service.slug} className={cn('shrink-0 snap-start sm:w-auto', compactMobile ? 'w-[72%]' : 'w-[84%]')}>
               <ServiceTile
                 index={index + 1}
                 title={service.title}
                 summary={service.shortDescription ?? ''}
                 href={`/services/${service.slug}`}
                 image={toImage(service.image)}
+                compactMobile={compactMobile}
               />
             </li>
           ))}
@@ -53,6 +69,7 @@ export function ProjectsShowcaseSection({
   intro,
   link,
   tone,
+  compactMobile = false,
   projects,
   showReels = false,
 }: GridIntro & { projects: ProjectCardResult[]; /** Show the projects' reels and videos below the grid. */ showReels?: boolean }) {
@@ -65,13 +82,29 @@ export function ProjectsShowcaseSection({
   return (
     <Section tone={tone}>
       <Container>
-        <SectionIntro eyebrow={eyebrow ?? undefined} title={title} intro={intro ?? undefined} action={link ?? undefined} />
-        {/* Three or more: the first leads, large; the next two stack beside it. */}
-        <ul className={cn('mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2', featured ? 'lg:grid-cols-12' : 'lg:grid-cols-3')}>
+        <SectionIntro
+          eyebrow={eyebrow ?? undefined}
+          title={title}
+          intro={intro ?? undefined}
+          action={link ?? undefined}
+          compactMobile={compactMobile}
+        />
+        {/* Phones/tablets: horizontal swipe strip on compact homepage; desktop: featured asymmetric grid. */}
+        <ul
+          className={cn(
+            compactMobile
+              ? '-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:mt-14 lg:grid lg:gap-x-8 lg:gap-y-14 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden'
+              : 'mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2',
+            featured ? 'lg:grid-cols-12' : 'lg:grid-cols-3',
+          )}
+        >
           {items.map((project, index) => (
             <li
               key={project.slug}
-              className={cn(featured && (index === 0 ? 'sm:col-span-2 lg:col-span-7 lg:row-span-2' : 'lg:col-span-5'))}
+              className={cn(
+                compactMobile && 'w-[74%] shrink-0 snap-start sm:w-[46%] lg:w-auto',
+                featured && (index === 0 ? 'sm:col-span-2 lg:col-span-7 lg:row-span-2' : 'lg:col-span-5'),
+              )}
             >
               <ProjectCard
                 aspect={featured ? (index === 0 ? 'portrait' : 'landscape') : 'portrait'}
@@ -82,21 +115,22 @@ export function ProjectsShowcaseSection({
                 category={project.category ?? undefined}
                 location={project.location ?? undefined}
                 facts={[project.floors, project.builtUpArea].filter((fact): fact is string => Boolean(fact))}
+                compactMobile={compactMobile}
               />
             </li>
           ))}
         </ul>
 
         {reels.length ? (
-          <div className="mt-section-sm">
+          <div className="mt-8 lg:mt-section-sm">
             <div className="flex items-end justify-between gap-6">
               <h3 className="type-h3">Reels and videos</h3>
               <p className="hidden text-sm text-(--muted-fg) sm:block">From our projects on Instagram and YouTube</p>
             </div>
             {/* Phones: swipe sideways. Desktop: a row of reels. */}
-            <ul className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
+            <ul className="-mx-4 mt-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:mt-6 sm:scroll-px-6 sm:gap-4 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
               {reels.map((reel) => (
-                <li key={reel.key} className="w-[62%] shrink-0 snap-start sm:w-[38%] lg:w-auto">
+                <li key={reel.key} className="w-[54%] shrink-0 snap-start sm:w-[38%] lg:w-auto">
                   <VideoCard url={reel.url} title={reel.title} caption={reel.project.title} poster={toImage(reel.project.image)} />
                 </li>
               ))}
@@ -109,17 +143,24 @@ export function ProjectsShowcaseSection({
 }
 
 /** Latest or selected articles. */
-export function ArticlesListSection({ eyebrow, title, link, tone, articles }: Omit<GridIntro, 'intro'> & { articles: ArticleCardResult[] }) {
+export function ArticlesListSection({
+  eyebrow,
+  title,
+  link,
+  tone,
+  compactMobile = false,
+  articles,
+}: Omit<GridIntro, 'intro'> & { articles: ArticleCardResult[] }) {
   const items = articles.filter((a): a is ArticleCardResult & { title: string; slug: string } => Boolean(a.title && a.slug))
   if (!items.length) return null
   return (
     <Section tone={tone}>
       <Container>
-        <SectionIntro eyebrow={eyebrow ?? undefined} title={title} action={link ?? undefined} />
+        <SectionIntro eyebrow={eyebrow ?? undefined} title={title} action={link ?? undefined} compactMobile={compactMobile} />
         {/* Phones: swipe sideways. Tablet and desktop: grid. Images keep 4:5 everywhere. */}
-        <ul className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+        <ul className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {items.map((article) => (
-            <li key={article.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
+            <li key={article.slug} className={cn('shrink-0 snap-start sm:w-auto', compactMobile ? 'w-[60%]' : 'w-[78%]')}>
               <ArticleCard
                 title={article.title}
                 href={`/blog/${article.slug}`}
@@ -128,6 +169,7 @@ export function ArticlesListSection({ eyebrow, title, link, tone, articles }: Om
                 date={formatDate(article.publishedAt)}
                 dateTime={article.publishedAt}
                 image={toImage(article.image)}
+                compactMobile={compactMobile}
               />
             </li>
           ))}

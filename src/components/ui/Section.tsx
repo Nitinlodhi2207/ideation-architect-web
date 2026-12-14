@@ -12,8 +12,8 @@ const TONES = {
 } as const
 
 const SPACING = {
-  default: 'py-section',
-  compact: 'py-section-sm',
+  default: 'py-9 sm:py-14 lg:py-section',
+  compact: 'py-6 sm:py-10 lg:py-section-sm',
   none: '',
 } as const
 

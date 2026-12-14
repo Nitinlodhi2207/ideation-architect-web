@@ -29,7 +29,13 @@ describe('page queries', () => {
     const about = await queryLocalDataset<PageResult>(PAGE_QUERY, { slug: 'about' })
     expect(about.sections?.map((s) => s._type)).toEqual(['imageText', 'featureList', 'imageText', 'servicesGrid', 'ctaBanner'])
     const privacy = await queryLocalDataset<PageResult>(PAGE_QUERY, { slug: 'privacy-policy' })
-    expect((privacy.sections?.[0] as unknown as { body: unknown[] }).body).toHaveLength(8)
+    expect(privacy.title).toBe('Ideation Architect: Privacy Policy')
+    expect(privacy.intro).toBe('Last updated: 14 December 2026.')
+    const privacyBody = (privacy.sections?.[0] as unknown as { body: Array<{ style?: string; children?: Array<{ text?: string }> }> }).body
+    expect(privacyBody.length).toBeGreaterThan(30)
+    const headings = privacyBody.filter((b) => b.style === 'h2').map((b) => b.children?.[0]?.text)
+    expect(headings).toContain('About this policy')
+    expect(headings).toContain('Contact us')
   })
 
   it('returns a project with gallery, services and related projects that exclude itself', async () => {

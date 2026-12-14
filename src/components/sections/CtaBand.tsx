@@ -2,6 +2,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { isDarkTone, Section, type SectionTone } from '@/components/ui/Section'
 import { Eyebrow, Heading, Lead } from '@/components/ui/Typography'
+import { cn } from '@/lib/cn'
 import { telHref, whatsappHref } from '@/lib/contact'
 import type { ContactInfo, NavLinkItem } from '@/types/site'
 
@@ -16,6 +17,7 @@ interface CtaBandProps {
   /** Pre-filled WhatsApp message, e.g. mentioning the service the visitor is reading about. */
   whatsAppMessage?: string
   tone?: SectionTone
+  compactMobile?: boolean
 }
 
 /**
@@ -32,20 +34,21 @@ export function CtaBand({
   showPhone = true,
   whatsAppMessage = 'Hello, I would like to discuss a project.',
   tone = 'accent',
+  compactMobile = false,
 }: CtaBandProps) {
   const dark = isDarkTone(tone)
   return (
     <Section tone={tone} aria-labelledby="cta-band-heading">
-      <Container className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <Container className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-7">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <Heading level={2} size="display" id="cta-band-heading" className="mt-5">
+          <Heading level={2} size="display" id="cta-band-heading" className="mt-2 lg:mt-5">
             {title}
           </Heading>
-          {text ? <Lead className="mt-6 max-w-[36rem]">{text}</Lead> : null}
+          {text ? <Lead className={cn('mt-3 max-w-[36rem] lg:mt-6', compactMobile && 'hidden lg:block')}>{text}</Lead> : null}
         </div>
         {/* Main action on its own row; WhatsApp and Call share the row below, at every width. */}
-        <div className="grid grid-cols-2 gap-3 sm:max-w-md lg:col-span-5 lg:ml-auto lg:w-full">
+        <div className="grid grid-cols-2 gap-2.5 sm:max-w-md lg:col-span-5 lg:ml-auto lg:w-full lg:gap-3">
           <ButtonLink href={primaryCta.href} variant={dark ? 'light' : 'accent'} size="lg" icon="arrow-right" className="col-span-2">
             {primaryCta.label}
           </ButtonLink>

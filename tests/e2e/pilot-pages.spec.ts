@@ -91,21 +91,28 @@ test.describe('service template', () => {
   })
 })
 
-test.describe('mobile quick-contact bar', () => {
-  test('is shown on phones with call, WhatsApp and enquire', async ({ page }) => {
+test.describe('mobile bottom navigation', () => {
+  test('is shown on phones with Home, Services, Projects, Articles and Contact tabs', async ({ page }) => {
     onlyProject('mobile-chromium')
     await page.goto('/')
-    const bar = page.getByRole('navigation', { name: 'Quick contact' })
+    const bar = page.getByRole('navigation', { name: 'Mobile navigation' })
     await expect(bar).toBeVisible()
-    await expect(bar.getByRole('link', { name: 'Call' })).toHaveAttribute('href', /^tel:\+91/)
-    await expect(bar.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\//)
-    await expect(bar.getByRole('link', { name: 'Enquire' })).toHaveAttribute('href', '/contact')
+    await expect(bar.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
+    await expect(bar.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
+    await expect(bar.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/services')
+    await expect(bar.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects')
+    await expect(bar.getByRole('link', { name: 'Articles' })).toHaveAttribute('href', '/blog')
+    await expect(bar.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact')
+
+    await page.goto('/services/vastu-compliant-planning')
+    await expect(bar.getByRole('link', { name: 'Services' })).toHaveAttribute('aria-current', 'page')
+    await expect(bar.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current', 'page')
   })
 
   test('is hidden on desktop', async ({ page }) => {
     onlyProject('desktop-chromium')
     await page.goto('/')
-    await expect(page.getByRole('navigation', { name: 'Quick contact' })).toBeHidden()
+    await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeHidden()
   })
 })
 

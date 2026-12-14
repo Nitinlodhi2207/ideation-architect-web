@@ -68,6 +68,52 @@ const ICONS = {
       <path d="M3.5 11h7v8.5M10.5 14.5h10M14.5 4.5V11" />
     </>
   ),
+  home: <path d="M3.5 10.5 12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5.5v-5.5h-5v5.5H4a.5.5 0 0 1-.5-.5z" />,
+  projects: (
+    <>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="0.5" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="0.5" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="0.5" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="0.5" />
+    </>
+  ),
+  articles: (
+    <>
+      <path d="M6 3.5h8.5L19 8v12.5a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z" />
+      <path d="M14.5 3.5V8H19M8.5 12h7M8.5 15.5h5" />
+    </>
+  ),
+  message: (
+    <path d="M4.5 5.5h15a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H9l-4.5 4v-4H4.5a.5.5 0 0 1-.5-.5V6a.5.5 0 0 1 .5-.5z" />
+  ),
+  instagram: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.25" cy="6.75" r="0.75" fill="currentColor" stroke="none" />
+    </>
+  ),
+  facebook: (
+    <path d="M15.5 3.5h-2.25A3.75 3.75 0 0 0 9.5 7.25V10H7v3.25h2.5v7.25h3.5v-7.25h2.6l.65-3.25H13V7.5a1 1 0 0 1 1-1h1.5V3.5z" />
+  ),
+  linkedin: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
+      <path d="M8 10.5v6M8 7.5v.2M12 16.5v-6M12 12.75a2.25 2.25 0 0 1 4.5 0v3.75" />
+    </>
+  ),
+  youtube: (
+    <>
+      <rect x="2.75" y="5.5" width="18.5" height="13" rx="3.5" />
+      <path d="M10.25 9.25 15.5 12l-5.25 2.75z" />
+    </>
+  ),
+  pinterest: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M10.25 18.5 11.75 12M9.5 13.5a3.5 3.5 0 1 1 5.25 1.25c-1.15.8-2.6.15-3-.85" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof ICONS

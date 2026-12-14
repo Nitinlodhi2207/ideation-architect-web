@@ -19,18 +19,21 @@ export const sampleNav: NavLinkItem[] = [
 export const sampleCta: NavLinkItem = { label: 'Start your project', href: '/contact' }
 
 export const sampleContact: ContactInfo = {
-  phone: '+91 00000 00000',
-  whatsapp: '+91 00000 00000',
-  email: 'hello@example.com',
-  addressLines: ['[Placeholder] Studio address', 'Bhopal, Madhya Pradesh'],
+  phone: '+91 95895 48866',
+  whatsapp: '+91 95895 48866',
+  email: 'Info@ideationarchitect.in',
+  addressLines: [
+    'Second Floor, Aakansha Building, 219, Near Vishal Mega Mart, ZONE 01, Maharana Pratap Nagar',
+    'Bhopal, Madhya Pradesh 462011',
+  ],
   hours: '[Placeholder] Mon–Sat, 10:00–19:00',
 }
 
 export const sampleSocials: SocialLink[] = [
-  { platform: 'instagram', url: 'https://www.instagram.com/' },
-  { platform: 'facebook', url: 'https://www.facebook.com/' },
-  { platform: 'pinterest', url: 'https://www.pinterest.com/' },
-  { platform: 'linkedin', url: 'https://www.linkedin.com/' },
+  { platform: 'linkedin', url: 'https://www.linkedin.com/company/ideation-architectt/' },
+  { platform: 'instagram', url: 'https://www.instagram.com/ideation_architect/' },
+  { platform: 'facebook', url: 'https://www.facebook.com/p/Ideation-Architect-61580131855469/' },
+  { platform: 'youtube', url: 'https://www.youtube.com/@IdeationArchitect' },
 ]
 
 export const sampleServices = [
