@@ -1,10 +1,14 @@
 import type { NextConfig } from 'next'
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare'
 
 import { assertProductionEnv } from './src/lib/env/production'
 import { isIndexable } from './src/lib/indexing'
 
-// Fails the Vercel production build early if essential configuration is missing.
+// Fails the production build early if essential configuration is missing.
 assertProductionEnv()
+
+// Cloudflare Workers (OpenNext): bindings available during `next dev`.
+initOpenNextCloudflareForDev()
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
