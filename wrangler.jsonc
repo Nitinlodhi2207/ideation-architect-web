@@ -22,7 +22,7 @@
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",
-      "id": "REPLACE_WITH_IDEATION_NEXT_CACHE_KV_ID"
+      "id": "bb5d8177343249c3b606cbd3d90ed773"
     }
   ],
   // Durable Object queue for ISR revalidation.
