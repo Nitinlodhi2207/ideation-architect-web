@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ideation-architect",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Lets the Worker call itself (OpenNext background revalidation).
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "ideation-architect"
+    }
+  ],
+  // ISR incremental cache in Workers KV (free, no card; R2 not enabled
+  // on the account and enabling it can require a payment method).
+  // TODO before first deploy: create namespace `ideation-next-cache`
+  // and replace the placeholder id below with the real namespace id.
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "bb5d8177343249c3b606cbd3d90ed773"
+    }
+  ],
+  // Durable Object queue for ISR revalidation.
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_CACHE_DO_QUEUE",
+        "class_name": "DOQueueHandler"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DOQueueHandler"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+  // NOTE: no routes/custom domains here. ideationarchitect.in + www
+  // cutover is a separate, later step after the *.workers.dev preview
+  // is verified. Env vars/secrets are set in Cloudflare (build vars +
+  // runtime secrets), never committed here.
+}
